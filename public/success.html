@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Success</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+    <h1>Login Success</h1>
+
+    <div id="container"></div>
+</body>
+
+<script>
+    const params = new URLSearchParams(window.location.search);
+
+    const name = params.get("name");
+    const email = params.get("email");
+    const picture = params.get("picture");
+    const token = params.get("token");
+
+    document.getElementById("container").innerHTML = `
+        <div id="info">
+            <img src="${picture}" width="120">
+
+            <div class="details">
+                <p><strong>Name:</strong> ${name}</p>
+                <p><strong>Email:</strong> ${email}</p>
+            </div>
+        </div>
+
+        <p class="bold"><strong>Use this Bearer Token to Create, Update and Delete actions:</strong></p>
+        <textarea>${token}</textarea>
+    `;
+
+</script>
+
+</html>

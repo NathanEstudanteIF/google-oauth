@@ -3,6 +3,8 @@ import * as userController from "../controllers/auth.controller.js";
 
 const userRouter = express.Router();
 
-userRouter.post("/auth/google/login", userController.login);
+userRouter.get("/google", userController.googleAuthLogin);
+userRouter.get("/callback", userController.googleAuthCallback);
+userRouter.get("/success", userController.googleAuthSuccess);
 
 export default userRouter;

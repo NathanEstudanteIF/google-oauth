@@ -24,11 +24,9 @@ db.sequelize.sync({force: true})
 
 app.use('/pokemons', pokemonRouter);
 app.use('/types', typeRouter);
-app.use('/', userRouter);
+app.use('/auth', userRouter);
 
-
-
-app.use(express.static("public"));
+app.use(express.static(process.cwd() + "/public"));
 app.use(express.json());
 
 app.listen(PORT, () => {

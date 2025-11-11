@@ -1,4 +1,3 @@
-/* public/style.css */
 body {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     background-color: #ffffff;
@@ -47,7 +46,38 @@ p {
     cursor: pointer;
 }
 
-.loader {
-    font-size: 1.2rem;
-    margin-top: 2rem;
+#info {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+#info img {
+    border-radius: 8px;
+}
+
+#info .details {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+#info p {
+    margin: 10px 0;
+    font-size: 16px;
+}
+
+.bold {
+    margin: 32px 0 10px 0;
+}
+
+textarea {
+    color: #664747;
+    width: 100%;
+    height: 120px;
+    padding: 8px;
+    font-size: 14px;
+    resize: none;
+    border-radius: 10px;
+    border-color: #664747;
 }

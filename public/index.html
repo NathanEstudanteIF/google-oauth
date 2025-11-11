@@ -1,80 +1,23 @@
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login with Google</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Google Login</title>
+  <link rel="stylesheet" href="/style.css">
 </head>
+
 <body>
-    <h1>Google Authentication</h1>
-    <p id="authStatus"></p>
-    <button class="google-btn" id="google-signin-button">Sign in with Google</button>
+  <h1>Login with Google</h1>
+
+  <button id="google-signin-button" class="google-btn">Sign in with Google</button>
 </body>
+
 <script>
-      const GOOGLE_OAUTH_URL = "https://accounts.google.com/o/oauth2/v2/auth";
-      const GOOGLE_CLIENT_ID = "449269242097-fmmppj4jlk1gle08fe71qlqbufecmips.apps.googleusercontent.com";
-      const GOOGLE_CALLBACK_URL = "http://localhost:8081";
-      const GOOGLE_OAUTH_SCOPES = [
-        "https://www.googleapis.com/auth/userinfo.email",
-        "https://www.googleapis.com/auth/userinfo.profile",
-      ];
+  document.getElementById("google-signin-button").addEventListener("click", () => {
+    window.location.href = "/auth/google";
+  });
+</script>
 
-      function initiateGoogleOAuth() {
-        const state = crypto.randomUUID();
-        localStorage.setItem("oauth_state", state);
-
-        const params = new URLSearchParams({
-          client_id: GOOGLE_CLIENT_ID,
-          redirect_uri: GOOGLE_CALLBACK_URL,
-          access_type: "offline",
-          response_type: "code",
-          state: state,
-          scope: GOOGLE_OAUTH_SCOPES.join(" "),
-        });
-
-        const GOOGLE_OAUTH_CONSENT_SCREEN_URL = `${GOOGLE_OAUTH_URL}?${params.toString()}`;
-        window.location.href = GOOGLE_OAUTH_CONSENT_SCREEN_URL;
-      }
-
-      document
-        .getElementById("google-signin-button")
-        .addEventListener("click", initiateGoogleOAuth);
-
-      function handleOAuthCallback() {
-        const authStatus = document.getElementById('authStatus');
-
-        const urlParams = new URLSearchParams(window.location.search);
-        const code = urlParams.get("code");
-        const state = urlParams.get("state");
-        const error = urlParams.get("error");
-
-        if (code && state) {
-          const storedState = localStorage.getItem("oauth_state");
-          if (state === storedState) {
-            fetch("/auth/google/login", {
-              method: "POST",
-              headers: {
-                "Content-Type": "application/json",
-              },
-              body: JSON.stringify({ code }),
-            })
-              .then((response) => response.json())
-              .then((data) => {
-                console.log(data.token);
-                authStatus.innerHTML = `Token: ${data.token}`;
-              })
-              .catch((error) => {
-                console.error("Error:", error);
-              });
-          } else if (error) {
-            console.error("Authentication failed", error);
-          } else {
-            console.error("State mismatch");
-          }
-        }
-      }
-
-      handleOAuthCallback();
-    </script>
 </html>
